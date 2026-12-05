@@ -152,7 +152,7 @@ function viewTopic(tid) {
   }).join('');
   app.innerHTML = `<div class="page">
     <div class="crumb"><a href="#/">← Trang chủ</a></div>
-    <header class="thead t-${t.id}"><div class="ticon big">${t.icon}</div><div><div class="tsub">${esc(t.sub)}</div><h1>${esc(t.name)}</h1><p>${esc(t.desc)}</p></div></header>
+    <header class="thead t-${t.id}"><div class="ticon big">${t.icon}</div><div><div class="tsub">${esc(t.sub)}</div><h1>${esc(t.name)}</h1></div></header>
     <div class="legend"><span class="hard">Khó</span><span class="mid">Trung bình</span><span class="easy">Dễ</span></div>
     <div class="egrid">${rows}</div></div>`;
 }
