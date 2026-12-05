@@ -195,3 +195,91 @@ button.chip:hover{border-color:var(--blue);background:#f0f6ff}
   .match{gap:10px}.mi{font-size:15px}
   .ring{width:120px;height:120px}.ring>div{width:94px;height:94px}.ring b{font-size:30px}
 }
+
+/* ================= giao diện dễ thương ================= */
+:root{--red:#e8577a;--red2:#f06c8c;--gold:#ffb84d;--cream:#fff6f9;--line:#f5d9e3;--blue:#6c8cff;--ink:#4a3b47;--mut:#8c7a86;
+--ok:#3daa6b;--okbg:#e6f8ee;--bad:#ef5b6b;--badbg:#ffecef;--hard:#ff7a8a;--mid:#ffb84d;--easy:#5cc98a}
+body{background:#fff6f9;background-image:radial-gradient(#ffd6e4 1.4px,transparent 1.6px),radial-gradient(#d9e4ff 1.4px,transparent 1.6px);background-size:34px 34px;background-position:0 0,17px 17px}
+.btn{border-radius:999px;box-shadow:0 3px 0 #0000001a}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.primary{background:linear-gradient(180deg,#8aa2ff,#6c8cff)}
+.btn.submit{background:linear-gradient(180deg,#ff8fa8,#e8577a)}
+.btn.ghost{border-color:#f0cfdc}
+/* hero */
+.hero{background:linear-gradient(135deg,#ff9eb5,#ffb38a 55%,#ffd56b);border-radius:28px;box-shadow:0 8px 0 #f3a3b8,0 14px 30px #f08aa53a;padding:30px 26px;border:3px solid #fff}
+.hero:after{background:#ffffff2a;width:240px;height:240px}
+.hero h1{text-shadow:0 2px 0 #d9567a66;font-size:32px}
+.hello{margin-top:4px;font-size:18px;opacity:.97}
+.logo{background:#fff;border-radius:50%;box-shadow:0 4px 0 #f3a3b8;animation:bob 3s ease-in-out infinite}
+.deco{position:absolute;font-size:26px;opacity:.9;animation:float 4s ease-in-out infinite;pointer-events:none}
+.d1{right:28px;top:14px;font-size:40px}.d2{right:120px;bottom:12px;animation-delay:1s}.d3{right:200px;top:16px;animation-delay:2s}.d4{right:70px;bottom:40px;animation-delay:.5s;font-size:20px}
+@keyframes float{50%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+.sec{color:#e8577a;font-size:21px}
+/* thẻ chủ đề */
+.tcard{border:3px solid #fff;border-radius:24px;box-shadow:0 6px 0 var(--sh,#f5d9e3);position:relative;align-items:center}
+.tcard:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 10px 0 var(--sh,#f5d9e3);border-color:#fff}
+.tcard .ticon{background:#fff;border-radius:50%;box-shadow:0 3px 0 var(--sh,#f5d9e3);transition:.2s}
+.tcard:hover .ticon{transform:scale(1.12) rotate(-8deg)}
+.tgo{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ac,#e8577a);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none;box-shadow:0 3px 0 var(--sh,#f5d9e3)}
+.t-huong{background:linear-gradient(135deg,#fff0c9,#ffe0ea)!important;--sh:#ffcf8a;--ac:#e8577a}
+.t-chinhta{background:#ffe6ee;--sh:#ffbfd2;--ac:#e8577a}
+.t-sapxep{background:#e3f7ea;--sh:#ade6c2;--ac:#3daa6b}
+.t-tuvacau{background:#e6ecff;--sh:#bccbff;--ac:#6c8cff}
+.tcard.main{border:3px solid #fff;padding:24px}
+.tcard.main h2{color:#e8577a;font-size:30px}
+.tcard.main:before{content:"👑";position:absolute;top:-18px;left:30px;font-size:30px;transform:rotate(-15deg)}
+.tsub{color:var(--ac,#e8a13a)}
+.tcard h2{color:var(--ink)}
+.howto{border:3px solid #fff;border-radius:24px;box-shadow:0 6px 0 #f5d9e3;background:#fffdf6}
+.howto li::marker{color:#e8577a;font-weight:700}
+/* trang chủ đề */
+.thead{border-radius:24px;padding:16px;border:3px solid #fff;box-shadow:0 6px 0 var(--sh,#f5d9e3)}
+.thead h1{color:var(--ink)}
+.ticon.big{border-radius:50%;box-shadow:0 3px 0 var(--sh,#f5d9e3)}
+.ecard{border:3px solid #fff;border-top:3px solid #fff;border-radius:22px;box-shadow:0 6px 0 #ffd2dc;background:#fff;position:relative;overflow:hidden}
+.ecard:before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--mid)}
+.ecard.hard{box-shadow:0 6px 0 #ffc2ca}.ecard.hard:before{background:var(--hard)}
+.ecard.mid{box-shadow:0 6px 0 #ffe0ad}
+.ecard.easy{box-shadow:0 6px 0 #bfeccf}.ecard.easy:before{background:var(--easy)}
+.ecard:hover{transform:translateY(-3px)}
+.eno{font-size:24px;color:var(--ink)}
+.eno:after{content:" 📄";font-size:18px}
+.hard .eno:after{content:" 🔥"}.mid .eno:after{content:" ⭐"}.easy .eno:after{content:" 🌱"}
+.legend span{background:#fff;padding:3px 12px;border-radius:999px;box-shadow:0 2px 0 #f5d9e3}
+/* làm bài */
+.bar{background:linear-gradient(90deg,#ff8fa8,#ffae8a);border-bottom:3px solid #fff}
+.back{border-radius:50%;background:#ffffff40}
+.timer{background:#fff;color:#e8577a;border-radius:999px}
+.timer:before{content:"⏰ ";font-size:16px}
+.qbox,.rcard,.nav{border:3px solid #fff;border-radius:24px;box-shadow:0 6px 0 #f5d9e3}
+.qno{color:#e8577a}
+.qtype{background:#fff0f5;border-color:#ffd0df;color:#e8577a}
+.qtext b{background:#fff1a8}
+.nb{border-radius:12px;border-width:2px}
+.nb.d{background:#8aa2ff;border-color:#8aa2ff}
+.nb.cur{outline-color:#ff8fa8}
+.opt{border-radius:18px;border-width:2.5px}
+.opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 4px 0 #dfe6ff}
+.opt b{background:#fff0f5;color:#e8577a}
+.opt.on{background:#eef1ff;border-color:#8aa2ff}
+.chip{border-radius:14px;border-color:#c9d5ff;box-shadow:0 3px 0 #dfe6ff}
+button.chip:hover{transform:translateY(-2px)}
+.chip.in{background:#eef1ff;border-color:#8aa2ff}
+.ord .slots{border-color:#ffb84d;border-radius:18px;background:#fffaf0}
+.mi,.gbox{border-radius:18px}
+.gbox{background:#fffaf3}
+.passage{border-left-color:#8aa2ff;border-radius:16px;background:#f3f6ff}
+.pic{border-radius:20px;background:#fff7e0}
+.sol{border-radius:16px;background:#fffbea}
+.answer{border-radius:16px}
+.mbox{border-radius:24px;border:3px solid #ffd0df}
+.toast{border-radius:999px;background:#e8577a}
+/* kết quả */
+.rsum{border:3px solid #fff;border-radius:28px;box-shadow:0 8px 0 #ffd0df;background:linear-gradient(135deg,#fff,#fff3f7)}
+.ring{background:conic-gradient(#5cc98a var(--p),#ffe3ea 0);box-shadow:0 4px 0 #ffd0df}
+.ring b{color:#e8577a}
+.msg{color:#e8577a}
+.s{border-radius:999px}
+.rnav{border:3px solid #fff;border-radius:20px;box-shadow:0 5px 0 #f5d9e3}
+@media (max-width:820px){.deco{display:none}.d1{display:block;font-size:30px;right:14px;top:8px}.hero h1{font-size:23px}.hello{font-size:15px}.tcard.main h2{font-size:24px}}

@@ -120,13 +120,13 @@ function topicStats(t) {
 }
 function viewHome() {
   const card = t => {
-    return `<a class="tcard ${t.main ? 'main' : ''}" href="#/t/${t.id}">
+    return `<a class="tcard t-${t.id} ${t.main ? 'main' : ''}" href="#/t/${t.id}">
       <div class="ticon">${t.icon}</div>
-      <div class="tbody"><div class="tsub">${esc(t.sub)}</div><h2>${esc(t.name)}</h2></div></a>`;
+      <div class="tbody"><div class="tsub">${esc(t.sub)}</div><h2>${esc(t.name)}</h2></div><div class="tgo">➜</div></a>`;
   };
   app.innerHTML = `<div class="page">
-    <header class="hero"><div class="hero-in"><div class="logo">🏯</div><div>
-      <h1>Luyện thi Trạng Nguyên Tiếng Việt</h1></div></div></header>
+    <header class="hero"><span class="deco d1">☁️</span><span class="deco d2">⭐</span><span class="deco d3">🌸</span><span class="deco d4">✨</span><div class="hero-in"><div class="logo">🏯</div><div>
+      <h1>Luyện thi Trạng Nguyên Tiếng Việt</h1><div class="hello">Chào bé! Hôm nay mình cùng ôn bài nhé 🐣</div></div></div></header>
     <section><h3 class="sec">⭐ Kì thi chính</h3>${card(TOP.find(t => t.main))}</section>
     <section><h3 class="sec">📚 Luyện đề theo chuyên đề</h3><div class="tgrid">${TOP.filter(t => !t.main).map(card).join('')}</div></section>
     <section class="howto"><h3 class="sec">📝 Cách làm bài</h3><ol>
@@ -152,7 +152,7 @@ function viewTopic(tid) {
   }).join('');
   app.innerHTML = `<div class="page">
     <div class="crumb"><a href="#/">← Trang chủ</a></div>
-    <header class="thead"><div class="ticon big">${t.icon}</div><div><div class="tsub">${esc(t.sub)}</div><h1>${esc(t.name)}</h1><p>${esc(t.desc)}</p></div></header>
+    <header class="thead t-${t.id}"><div class="ticon big">${t.icon}</div><div><div class="tsub">${esc(t.sub)}</div><h1>${esc(t.name)}</h1><p>${esc(t.desc)}</p></div></header>
     <div class="legend"><span class="hard">Khó</span><span class="mid">Trung bình</span><span class="easy">Dễ</span></div>
     <div class="egrid">${rows}</div></div>`;
 }
