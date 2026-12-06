@@ -2,7 +2,7 @@
 /* Luyện thi Trạng Nguyên Tiếng Việt lớp 2 – làm bài, chấm điểm, xem lời giải kiểu Azota */
 const TOP = window.TOPICS, EX = window.EXAMS;
 const app = document.getElementById('app');
-const LS = 'tn2:';
+const LS = 'tn3:';
 const load = k => { try { return JSON.parse(localStorage.getItem(LS + k)); } catch (e) { return null; } };
 const save = (k, v) => localStorage.setItem(LS + k, JSON.stringify(v));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -130,7 +130,7 @@ function viewHome() {
     <section><h3 class="sec">⭐ Kì thi chính</h3>${card(TOP.find(t => t.main))}</section>
     <section><h3 class="sec">📚 Luyện đề theo chuyên đề</h3><div class="tgrid">${TOP.filter(t => !t.main).map(card).join('')}</div></section>
     <section class="howto"><h3 class="sec">📝 Cách làm bài</h3><ol>
-      <li>Chọn chủ đề → chọn đề (Đề 1–3: Khó, Đề 4–7: Trung bình, Đề 8–10: Dễ).</li>
+      <li>Chọn chủ đề → chọn đề (Đề 1–10: Khó, Đề 11–20: Trung bình, Đề 21–30: Dễ).</li>
       <li>Mỗi đề 30 câu, 30 phút, mỗi câu đúng 10 điểm (tối đa 300 điểm).</li>
       <li>Bấm các số ở bảng câu hỏi để chuyển câu. Bài làm được lưu tự động, thoát ra vẫn làm tiếp được.</li>
       <li>Bấm <b>Nộp bài</b> để xem điểm, đáp án đúng và lời giải từng câu.</li></ol></section>

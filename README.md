@@ -2,9 +2,9 @@
 
 Web luyện thi kiểu Azota: làm bài → nộp → chấm điểm → xem đáp án và lời giải từng câu.
 
-- **Thi Hương** (kì thi chính): 10 đề tổng hợp.
-- **Luyện đề**: Chuyên đề Chính tả, Sắp xếp trật tự, Từ và câu, mỗi chủ đề 10 đề.
-- Mỗi đề có 30 câu, làm trong 30 phút, mỗi câu 10 điểm. Đề 1–3 khó, 4–7 trung bình, 8–10 dễ.
+- **Thi Hương** (kì thi chính): 30 đề tổng hợp.
+- **Luyện đề**: Chuyên đề Chính tả, Sắp xếp trật tự, Từ và câu, mỗi chủ đề 30 đề.
+- Mỗi đề có 30 câu, làm trong 30 phút, mỗi câu 10 điểm. Đề 1–10 khó, 11–20 trung bình, 21–30 dễ.
 
 ## Mở web
 Bấm đúp vào `Mo web Trang Nguyen.command`, hoặc chạy:

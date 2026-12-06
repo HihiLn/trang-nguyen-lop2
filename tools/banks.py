@@ -859,3 +859,219 @@ Em gái nín ngay và hỏi{:}
 ---
 Giờ Tiếng Việt{,} cô giáo gọi Mai đọc bài{.} Mai đứng dậy đọc to{,} rõ ràng{.} Cô khen{:}
 - Mai đọc hay lắm{!} Cả lớp vỗ tay khen bạn nào{!}""".split("\n---\n")
+
+# ================================================================ BỔ SUNG: văn hóa – xã hội
+IDIOMS += """Chân yếu tay *mềm*|sức khỏe yếu ớt
+Đầu tắt mặt *tối*|làm việc vất vả, không có lúc nghỉ ngơi
+Đông như *kiến*|rất đông người
+Hiền như *đất*|rất hiền lành, không làm hại ai
+Lên thác xuống *ghềnh*|trải qua nhiều nơi nguy hiểm, vất vả
+Năm châu bốn *biển*|khắp mọi nơi trên thế giới
+Quê cha đất *tổ*|nơi tổ tiên, ông bà sinh sống từ lâu đời
+Nhường cơm sẻ *áo*|chia sẻ, giúp đỡ nhau lúc khó khăn
+Tối lửa tắt *đèn*|lúc khó khăn, hoạn nạn
+Yêu nước thương *nòi*|yêu Tổ quốc, thương đồng bào
+Gan vàng dạ *sắt*|lòng dũng cảm, kiên định không gì lay chuyển
+Vào sinh ra *tử*|trải qua nhiều trận chiến đấu nguy hiểm
+Ếch ngồi đáy *giếng*|hiểu biết ít mà lại tưởng mình biết nhiều
+Lá rụng về *cội*|dù đi đâu cũng nhớ về quê hương, nguồn cội
+Mưa to gió *lớn*|thời tiết xấu, mưa gió dữ dội
+Muôn hình muôn *vẻ*|rất nhiều dạng, nhiều kiểu khác nhau""".split("\n")
+
+PROVERBS += """Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì *râm*.|kinh nghiệm đoán thời tiết qua cách bay của chuồn chuồn
+Tháng bảy kiến bò, chỉ lo lại *lụt*.|kiến bò lên cao báo hiệu sắp có lũ lụt
+Kiến cánh vỡ tổ bay ra, bão táp mưa sa gần *tới*.|thấy kiến cánh bay ra là sắp có mưa bão
+Nắng tốt dưa, mưa tốt *lúa*.|trời nắng có lợi cho cây dưa, trời mưa có lợi cho cây lúa
+Quạ tắm thì ráo, sáo tắm thì *mưa*.|kinh nghiệm đoán nắng mưa qua cách tắm của chim
+Ăn chọn nơi, chơi chọn *bạn*.|cần biết chọn bạn tốt để chơi
+Thất bại là mẹ thành *công*.|thất bại giúp ta rút kinh nghiệm để thành công
+Thua keo này, bày keo *khác*.|thất bại không nản lòng, tiếp tục cố gắng
+Người ta là hoa *đất*.|con người là quý giá nhất
+Mất lòng trước, được lòng *sau*.|nói thật lúc đầu có thể mất lòng nhưng về sau được quý trọng
+Một chữ cũng là thầy, nửa chữ cũng là *thầy*.|phải biết kính trọng người dạy mình dù chỉ một chút
+Có làm thì mới có *ăn*.|phải chăm chỉ lao động mới có cái ăn""".split("\n")
+
+VERSES += """CD|Thằng Bờm có cái quạt mo, / Phú ông xin đổi ba bò chín trâu. / Bờm rằng Bờm chẳng lấy trâu, / Phú ông xin đổi một xâu cá mè.
+DD|Bao giờ cho đến tháng ba, / Ếch cắn cổ rắn tha ra ngoài đồng. / Hùm nằm cho lợn liếm lông, / Một chục quả hồng nuốt lão tám mươi.
+CD|Ai ơi chớ bỏ ruộng hoang, / Bao nhiêu tấc đất tấc vàng bấy nhiêu. / Rủ nhau đi cấy đi cày, / Bây giờ khó nhọc có ngày phong lưu.""".split("\n")
+
+# ca dao nói về địa danh : câu|địa phương
+CD_PLACE = """Đồng Đăng có phố Kì Lừa, / Có nàng Tô Thị, có chùa Tam Thanh.|Lạng Sơn
+Đường vô xứ Nghệ quanh quanh, / Non xanh nước biếc như tranh họa đồ.|Nghệ An
+Rủ nhau xem cảnh Kiếm Hồ, / Xem cầu Thê Húc, xem chùa Ngọc Sơn.|Hà Nội
+Đông Ba, Gia Hội hai cầu, / Ngó lên Diệu Đế bốn lầu hai chuông.|Huế
+Đồng Tháp Mười cò bay thẳng cánh, / Nước Tháp Mười lấp lánh cá tôm.|Đồng Tháp
+Ai về Bình Định mà coi, / Con gái Bình Định bỏ roi đi quyền.|Bình Định
+Cần Thơ gạo trắng nước trong, / Ai đi đến đó lòng không muốn về.|Cần Thơ
+Nhà Bè nước chảy chia hai, / Ai về Gia Định, Đồng Nai thì về.|TP Hồ Chí Minh
+Dù ai đi ngược về xuôi, / Nhớ ngày giỗ Tổ mùng mười tháng ba.|Phú Thọ (Đền Hùng)
+Vải Quang, húng Láng, ngổ Đầm, / Cá rô đầm Sét, sâm cầm hồ Tây.|Hà Nội""".split("\n")
+
+# ca dao khuyên / ca ngợi điều gì : nhóm|câu|ý nghĩa
+CD_MEAN = """unity|Bầu ơi thương lấy bí cùng, / Tuy rằng khác giống nhưng chung một giàn.|khuyên mọi người trong một nước phải đoàn kết, thương yêu nhau
+unity|Nhiễu điều phủ lấy giá gương, / Người trong một nước phải thương nhau cùng.|khuyên người cùng một nước phải yêu thương, đùm bọc nhau
+speak|Lời nói chẳng mất tiền mua, / Lựa lời mà nói cho vừa lòng nhau.|khuyên nói năng nhẹ nhàng, khéo léo để mọi người vui lòng
+parent|Công cha như núi Thái Sơn, / Nghĩa mẹ như nước trong nguồn chảy ra.|ca ngợi công ơn to lớn của cha mẹ
+rice|Ai ơi bưng bát cơm đầy, / Dẻo thơm một hạt đắng cay muôn phần.|nhắc ta quý trọng hạt gạo và công sức người nông dân
+teacher|Muốn sang thì bắc cầu kiều, / Muốn con hay chữ thì yêu lấy thầy.|khuyên phải kính trọng, yêu quý thầy cô
+root|Con người có tổ có tông, / Như cây có cội, như sông có nguồn.|nhắc ta luôn nhớ về tổ tiên, cội nguồn
+grand|Ngó lên nuộc lạt mái nhà, / Bao nhiêu nuộc lạt nhớ ông bà bấy nhiêu.|bày tỏ lòng nhớ thương, biết ơn ông bà
+bac|Tháp Mười đẹp nhất bông sen, / Việt Nam đẹp nhất có tên Bác Hồ.|ca ngợi, bày tỏ lòng kính yêu Bác Hồ
+work|Rủ nhau đi cấy đi cày, / Bây giờ khó nhọc có ngày phong lưu.|khuyên chăm chỉ lao động thì sau này sẽ có cuộc sống đầy đủ
+sib|Anh em như thể tay chân, / Rách lành đùm bọc, dở hay đỡ đần.|khuyên anh chị em phải thương yêu, giúp đỡ nhau
+land|Ai ơi chớ bỏ ruộng hoang, / Bao nhiêu tấc đất tấc vàng bấy nhiêu.|khuyên quý trọng đất đai, chăm chỉ cấy cày""".split("\n")
+
+# đặc sản : món|địa phương (mỗi địa phương chỉ xuất hiện một lần)
+FOODS = """Cốm làng Vòng|Hà Nội
+Bún bò|Huế
+Mì Quảng|Quảng Nam
+Bánh đậu xanh|Hải Dương
+Nem chua|Thanh Hóa
+Kẹo dừa|Bến Tre
+Cà phê|Buôn Ma Thuột
+Nước mắm|Phú Quốc
+Vải thiều|Bắc Giang
+Nhãn lồng|Hưng Yên
+Chè (trà) Tân Cương|Thái Nguyên
+Bánh pía|Sóc Trăng
+Bánh cáy|Thái Bình
+Bánh tráng phơi sương|Tây Ninh
+Xoài cát Hòa Lộc|Tiền Giang
+Cơm tấm|TP Hồ Chí Minh
+Dâu tây|Đà Lạt
+Sữa bò|Mộc Châu
+Chả mực|Hạ Long
+Thanh long|Bình Thuận
+Nho|Ninh Thuận
+Kẹo cu đơ|Hà Tĩnh
+Bưởi Năm Roi|Vĩnh Long
+Bánh đa cua|Hải Phòng
+Bánh khọt|Vũng Tàu
+Hồng không hạt|Bắc Kạn""".split("\n")
+
+# danh lam thắng cảnh, di tích : tên|địa phương
+LANDMARKS = """Vịnh Hạ Long|Quảng Ninh
+Chùa Một Cột|Hà Nội
+Văn Miếu – Quốc Tử Giám|Hà Nội
+Hồ Gươm|Hà Nội
+Lăng Chủ tịch Hồ Chí Minh|Hà Nội
+Khu du lịch Tràng An|Ninh Bình
+Đỉnh Phan-xi-păng|Lào Cai
+Thác Bản Giốc|Cao Bằng
+Hang Pác Bó|Cao Bằng
+Đền Hùng|Phú Thọ
+Bến Nhà Rồng|TP Hồ Chí Minh
+Chợ Bến Thành|TP Hồ Chí Minh
+Cầu Rồng|Đà Nẵng
+Ngũ Hành Sơn|Đà Nẵng
+Đại Nội (Kinh thành Huế)|Huế
+Chợ nổi Cái Răng|Cần Thơ
+Mũi Cà Mau|Cà Mau
+Hồ Xuân Hương|Lâm Đồng
+Núi Bà Đen|Tây Ninh
+Ải Chi Lăng|Lạng Sơn
+Hồ Núi Cốc|Thái Nguyên""".split("\n")
+
+# vùng miền: tên|miền (0 Bắc, 1 Trung, 2 Nam)
+REGIONS = """Hà Nội|0
+Hải Phòng|0
+Lạng Sơn|0
+Cao Bằng|0
+Lào Cai|0
+Quảng Ninh|0
+Thái Nguyên|0
+Huế|1
+Đà Nẵng|1
+Nghệ An|1
+Hà Tĩnh|1
+Quảng Ngãi|1
+Khánh Hòa|1
+Quảng Trị|1
+TP Hồ Chí Minh|2
+Cần Thơ|2
+Cà Mau|2
+An Giang|2
+Đồng Tháp|2
+Vĩnh Long|2
+Tây Ninh|2""".split("\n")
+REGION_NAMES = ["Miền Bắc", "Miền Trung", "Miền Nam"]
+
+# anh hùng dân tộc : tên|việc làm
+HEROES = """Hai Bà Trưng|lãnh đạo cuộc khởi nghĩa chống quân Hán vào năm 40
+Bà Triệu|nói câu: “Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ, chém cá kình ở biển Đông…”
+Ngô Quyền|đánh tan quân Nam Hán trên sông Bạch Đằng năm 938 bằng trận địa cọc gỗ
+Đinh Bộ Lĩnh|thuở nhỏ lấy bông lau làm cờ tập trận, lớn lên dẹp loạn 12 sứ quân
+Lý Công Uẩn|dời đô từ Hoa Lư ra thành Đại La và đặt tên là Thăng Long (năm 1010)
+Lý Thường Kiệt|chỉ huy quân dân nhà Lý đánh thắng quân Tống, gắn với bài thơ “Nam quốc sơn hà”
+Trần Hưng Đạo|chỉ huy quân dân nhà Trần đánh thắng quân Nguyên Mông, làm nên chiến thắng Bạch Đằng năm 1288
+Trần Quốc Toản|tức giận bóp nát quả cam, giương cờ thêu sáu chữ “Phá cường địch, báo hoàng ân”
+Lê Lợi|lãnh đạo khởi nghĩa Lam Sơn, gắn với truyền thuyết trả gươm cho Rùa Vàng ở Hồ Gươm
+Quang Trung – Nguyễn Huệ|đại phá quân Thanh vào mùa xuân năm 1789
+Thánh Gióng|vươn vai thành tráng sĩ, cưỡi ngựa sắt, nhổ tre đánh tan giặc Ân (truyền thuyết)
+Kim Đồng|anh hùng thiếu niên ở Cao Bằng, đội trưởng đội Nhi đồng cứu quốc đầu tiên
+Võ Thị Sáu|nữ anh hùng hi sinh ở Côn Đảo khi mới 19 tuổi
+Võ Nguyên Giáp|vị Đại tướng chỉ huy chiến dịch Điện Biên Phủ năm 1954
+Phan Đình Giót|lấy thân mình lấp lỗ châu mai trong chiến dịch Điện Biên Phủ
+Bế Văn Đàn|lấy thân mình làm giá súng cho đồng đội bắn
+Tô Vĩnh Diện|lấy thân mình chèn pháo để cứu khẩu pháo khỏi lao xuống vực
+Lý Tự Trọng|thanh niên yêu nước nói: “Con đường của thanh niên chỉ có thể là con đường cách mạng”
+Vừ A Dính|thiếu niên dân tộc Hmông dũng cảm làm liên lạc, hi sinh khi mới 15 tuổi
+Hồ Chí Minh|đọc bản Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa ngày 2/9/1945""".split("\n")
+
+# con vật theo nơi sống
+LIVE_LAND = "con bò|con gà|con hổ|con thỏ|con voi|con ngựa|con mèo|con chó|con dê|con hươu".split("|")
+LIVE_WATER = "con cá chép|con tôm|con cua|con mực|con cá heo|con ốc|con sứa|con bạch tuộc|con cá voi|con sao biển".split("|")
+
+# kiến thức Tự nhiên – Xã hội, ngày lễ, đất nước : câu hỏi|đáp án đúng|sai1;sai2;sai3|lời giải
+KNOW = """Gia đình gồm bố mẹ và các con là gia đình mấy thế hệ?|Hai thế hệ|Một thế hệ;Ba thế hệ;Bốn thế hệ|Bố mẹ là một thế hệ, các con là một thế hệ nữa: gia đình hai thế hệ. Có thêm ông bà là gia đình ba thế hệ.
+Gia đình gồm ông bà, bố mẹ và các con là gia đình mấy thế hệ?|Ba thế hệ|Một thế hệ;Hai thế hệ;Năm thế hệ|Ông bà, bố mẹ, các con là ba thế hệ cùng chung sống.
+Khi đèn tín hiệu giao thông chuyển sang màu đỏ, người đi đường phải làm gì?|Dừng lại|Đi tiếp;Đi nhanh hơn;Bấm còi rồi đi|Đèn đỏ: dừng lại; đèn vàng: đi chậm lại; đèn xanh: được đi.
+Đèn tín hiệu giao thông màu nào cho phép người đi đường được đi?|Màu xanh|Màu đỏ;Màu vàng;Màu tím|Đèn xanh: được đi; đèn vàng: chậm lại; đèn đỏ: dừng lại.
+Khi ngồi sau xe máy, em cần làm gì để giữ an toàn?|Đội mũ bảo hiểm và ngồi ngay ngắn|Đứng lên yên xe;Vung tay chân ra ngoài;Không cần đội mũ|Ngồi sau xe máy phải đội mũ bảo hiểm, ngồi ngay ngắn, bám chắc người ngồi trước.
+Khi đi bộ qua đường, em nên đi ở đâu?|Trên vạch kẻ đường dành cho người đi bộ|Giữa lòng đường;Chỗ có nhiều xe đang chạy;Bất cứ chỗ nào|Đi bộ qua đường phải đi trên vạch kẻ dành cho người đi bộ và quan sát kĩ.
+Cơ quan nào giúp chúng ta thở?|Cơ quan hô hấp|Cơ quan vận động;Cơ quan bài tiết nước tiểu;Cơ quan tiêu hóa|Mũi, khí quản, phế quản, phổi thuộc cơ quan hô hấp, giúp ta thở.
+Bộ phận nào thuộc cơ quan hô hấp?|Phổi|Thận;Bàng quang;Xương|Phổi là bộ phận của cơ quan hô hấp.
+Cơ quan vận động gồm những bộ phận nào?|Bộ xương và hệ cơ|Mũi và phổi;Thận và bàng quang;Mắt và tai|Bộ xương và hệ cơ tạo thành cơ quan vận động, giúp cơ thể cử động.
+Thận là bộ phận của cơ quan nào?|Cơ quan bài tiết nước tiểu|Cơ quan hô hấp;Cơ quan vận động;Cơ quan tiêu hóa|Thận lọc máu tạo thành nước tiểu, thuộc cơ quan bài tiết nước tiểu.
+Việc làm nào giúp phòng bệnh đường hô hấp?|Đeo khẩu trang khi ra đường nhiều bụi|Chơi ở nơi nhiều khói bụi;Mặc áo mỏng khi trời rét;Không rửa tay trước khi ăn|Đeo khẩu trang, giữ ấm cơ thể, tránh khói bụi giúp phòng bệnh đường hô hấp.
+Việc làm nào giúp cơ quan vận động phát triển tốt?|Tập thể dục và ngồi học đúng tư thế|Ngồi cong lưng khi viết;Mang cặp quá nặng;Nằm xem ti vi cả ngày|Tập thể dục, ngồi đúng tư thế, ăn uống đủ chất giúp xương và cơ khỏe mạnh.
+Con vật nào sống dưới nước?|Con cá chép|Con hổ;Con gà;Con thỏ|Cá chép sống dưới nước; hổ, gà, thỏ sống trên cạn.
+Con vật nào sống trên cạn?|Con ngựa|Con cá heo;Con mực;Con sứa|Ngựa sống trên cạn; cá heo, mực, sứa sống dưới nước.
+Cây nào sống dưới nước?|Cây sen|Cây xoài;Cây bàng;Cây xương rồng|Cây sen sống ở ao, hồ, đầm.
+Cây xương rồng thường sống ở nơi như thế nào?|Nơi khô hạn, ít nước|Dưới ao hồ;Ngập trong nước;Dưới đáy biển|Xương rồng chịu được khô hạn nên sống được ở nơi ít nước như sa mạc.
+Bộ phận nào của cây hút nước và chất khoáng từ đất?|Rễ cây|Lá cây;Hoa;Quả|Rễ cây hút nước và chất khoáng từ đất để nuôi cây.
+Ở miền Bắc nước ta, một năm có mấy mùa?|Bốn mùa: xuân, hạ, thu, đông|Hai mùa;Ba mùa;Chỉ một mùa|Miền Bắc có bốn mùa; miền Nam có hai mùa là mùa mưa và mùa khô.
+Ở miền Nam nước ta có những mùa nào?|Mùa mưa và mùa khô|Xuân, hạ, thu, đông;Chỉ có mùa đông;Mùa xuân và mùa thu|Miền Nam có hai mùa rõ rệt: mùa mưa và mùa khô.
+Mặt Trời mọc ở phương nào?|Phương Đông|Phương Tây;Phương Nam;Phương Bắc|Mặt Trời mọc ở phương Đông và lặn ở phương Tây.
+Mặt Trời lặn ở phương nào?|Phương Tây|Phương Đông;Phương Nam;Phương Bắc|Mặt Trời mọc ở phương Đông và lặn ở phương Tây.
+Khi có bão, em nên làm gì?|Ở trong nhà, tránh xa cửa kính và cây to|Ra ngoài chơi;Đứng dưới gốc cây to;Đi tắm sông|Khi có bão cần ở trong nhà an toàn, tránh xa cửa kính, cây to, cột điện.
+Thiên tai nào làm ngập nước nhà cửa, ruộng đồng?|Lũ lụt|Cầu vồng;Nắng ấm;Gió nhẹ|Lũ lụt làm nước dâng cao, ngập nhà cửa, ruộng đồng.
+Trời nắng gắt, khi ra đường em cần làm gì?|Đội mũ nón, mặc áo chống nắng|Đi chân đất;Không đội mũ;Chơi giữa trời nắng thật lâu|Đội mũ nón, mặc áo chống nắng giúp tránh bị say nắng.
+Việc làm nào giúp giữ vệ sinh trường lớp?|Bỏ rác đúng nơi quy định|Vẽ bậy lên tường;Xả rác ra sân;Bẻ cành cây|Bỏ rác đúng nơi quy định giúp trường lớp luôn sạch đẹp.
+Người đứng đầu nhà trường là ai?|Thầy (cô) hiệu trưởng|Bác bảo vệ;Cô lao công;Bạn lớp trưởng|Hiệu trưởng là người đứng đầu, quản lí nhà trường.
+Ngày Quốc khánh nước Cộng hòa xã hội chủ nghĩa Việt Nam là ngày nào?|Ngày 2 tháng 9|Ngày 20 tháng 11;Ngày 1 tháng 6;Ngày 8 tháng 3|Ngày 2/9/1945, Bác Hồ đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình.
+Ngày Quốc tế Thiếu nhi là ngày nào?|Ngày 1 tháng 6|Ngày 2 tháng 9;Ngày 20 tháng 11;Ngày 8 tháng 3|Ngày 1/6 hằng năm là Ngày Quốc tế Thiếu nhi.
+Ngày Nhà giáo Việt Nam là ngày nào?|Ngày 20 tháng 11|Ngày 1 tháng 6;Ngày 2 tháng 9;Ngày 8 tháng 3|Ngày 20/11 hằng năm là Ngày Nhà giáo Việt Nam.
+Ngày Quốc tế Phụ nữ là ngày nào?|Ngày 8 tháng 3|Ngày 1 tháng 6;Ngày 20 tháng 11;Ngày 2 tháng 9|Ngày 8/3 hằng năm là Ngày Quốc tế Phụ nữ.
+Tết Trung thu vào ngày nào?|Rằm tháng Tám âm lịch|Mùng 1 tháng Giêng âm lịch;Mùng 10 tháng Ba âm lịch;Rằm tháng Giêng âm lịch|Tết Trung thu là ngày rằm (15) tháng Tám âm lịch, là Tết của thiếu nhi.
+Ngày Giỗ Tổ Hùng Vương là ngày nào?|Mùng 10 tháng Ba âm lịch|Rằm tháng Tám âm lịch;Mùng 1 tháng Giêng âm lịch;Mùng 5 tháng Năm âm lịch|“Dù ai đi ngược về xuôi, Nhớ ngày giỗ Tổ mùng mười tháng ba.”
+Tết Nguyên đán bắt đầu vào ngày nào?|Mùng 1 tháng Giêng âm lịch|Rằm tháng Tám âm lịch;Mùng 10 tháng Ba âm lịch;Ngày 1 tháng 6|Tết Nguyên đán bắt đầu từ mùng 1 tháng Giêng âm lịch.
+Món bánh truyền thống của người Việt trong ngày Tết là gì?|Bánh chưng, bánh tét|Bánh trung thu;Bánh mì;Bánh kem|Ngày Tết, người Việt gói bánh chưng (miền Bắc), bánh tét (miền Nam).
+Thủ đô của nước Việt Nam là thành phố nào?|Hà Nội|TP Hồ Chí Minh;Đà Nẵng;Huế|Hà Nội là thủ đô của nước Việt Nam.
+Thành phố nào mang tên Bác Hồ?|Thành phố Hồ Chí Minh|Hà Nội;Hải Phòng;Cần Thơ|Năm 1976, thành phố Sài Gòn được đổi tên thành Thành phố Hồ Chí Minh.
+Lá cờ Tổ quốc Việt Nam có hình gì?|Nền đỏ, ở giữa có ngôi sao vàng năm cánh|Nền xanh, ngôi sao trắng;Nền vàng, ngôi sao đỏ;Nền trắng, ngôi sao đỏ|Quốc kì Việt Nam: nền đỏ, ở giữa có ngôi sao vàng năm cánh.
+Quốc ca Việt Nam là bài hát nào?|Tiến quân ca|Em yêu trường em;Quê hương tươi đẹp;Bàn tay mẹ|Quốc ca Việt Nam là bài “Tiến quân ca” của nhạc sĩ Văn Cao.
+Nước Việt Nam có bao nhiêu dân tộc anh em?|54 dân tộc|45 dân tộc;64 dân tộc;34 dân tộc|Việt Nam có 54 dân tộc anh em cùng chung sống.
+Đỉnh núi cao nhất Việt Nam là đỉnh nào?|Phan-xi-păng|Núi Bà Đen;Ba Vì;Lang Biang|Đỉnh Phan-xi-păng (Lào Cai) được gọi là “nóc nhà Đông Dương”.
+Sông nào chảy qua thủ đô Hà Nội?|Sông Hồng|Sông Hương;Sông Hàn;Sông Sài Gòn|Sông Hồng chảy qua Hà Nội; sông Hương ở Huế, sông Hàn ở Đà Nẵng.
+Sông Hương chảy qua thành phố nào?|Huế|Hà Nội;Đà Nẵng;Cần Thơ|Sông Hương và núi Ngự là biểu tượng của Huế.
+Nơi cực Nam của Tổ quốc là đâu?|Mũi Cà Mau|Mũi Né;Vịnh Hạ Long;Đỉnh Phan-xi-păng|Mũi Cà Mau là điểm cực Nam trên đất liền của nước ta.
+Số điện thoại gọi cứu hỏa là số nào?|114|113;115;111|114: cứu hỏa; 113: công an; 115: cấp cứu y tế; 111: tổng đài bảo vệ trẻ em.
+Số điện thoại gọi cấp cứu y tế là số nào?|115|113;114;111|115: cấp cứu y tế; 113: công an; 114: cứu hỏa.
+Khi người lạ rủ đi chơi hoặc cho quà, em nên làm gì?|Từ chối và báo ngay cho bố mẹ, thầy cô|Đi theo ngay;Nhận quà rồi đi theo;Giữ bí mật không kể với ai|Không đi theo, không nhận quà của người lạ; báo ngay cho người lớn tin cậy.
+Khi gặp người lớn tuổi, em cần làm gì?|Lễ phép chào hỏi|Làm như không thấy;Chạy đi chỗ khác;Trêu chọc|Gặp người lớn tuổi cần lễ phép chào hỏi.
+Loài vật nào được gọi là “chúa sơn lâm”?|Con hổ|Con voi;Con khỉ;Con gấu|Hổ được gọi là “chúa sơn lâm” (chúa tể rừng xanh).
+Thức ăn chính của trâu, bò là gì?|Cỏ|Thịt;Cá;Sâu bọ|Trâu, bò ăn cỏ, rơm.
+Bộ phận nào giúp cá bơi được dưới nước?|Vây và đuôi|Chân;Cánh;Mỏ|Cá dùng vây và đuôi để bơi.
+Loài chim nào thường bay về báo hiệu mùa xuân?|Chim én|Chim cú mèo;Chim cánh cụt;Chim đà điểu|Chim én bay về báo hiệu mùa xuân đến.
+Con vật nào được nuôi trong gia đình?|Con mèo|Con hổ;Con sư tử;Con báo|Mèo là vật nuôi; hổ, sư tử, báo là động vật hoang dã.""".split("\n")

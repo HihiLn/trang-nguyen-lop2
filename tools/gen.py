@@ -703,14 +703,97 @@ def reading(L):
     d = P['read'].one()
     return MC(d['q'], d['o'][d['a']], [o for i, o in enumerate(d['o']) if i != d['a']], d['e'], passage=d['p'])
 
+
+# ===================================================================== VĂN HÓA – XÃ HỘI
+KNOW = [x.split('|') for x in B.KNOW]
+P['know'] = Pool(KNOW)
+FOODS = [tuple(x.split('|')) for x in B.FOODS]
+P['food'] = Pool(FOODS)
+LANDS = [tuple(x.split('|')) for x in B.LANDMARKS]
+P['land'] = Pool(LANDS)
+REG = [(x.split('|')[0], int(x.split('|')[1])) for x in B.REGIONS]
+HER = [tuple(x.split('|')) for x in B.HEROES]
+P['hero'] = Pool(HER)
+CDP = [tuple(x.split('|')) for x in B.CD_PLACE]
+P['cdp'] = Pool(CDP)
+CDM = [tuple(x.split('|')) for x in B.CD_MEAN]
+P['cdm'] = Pool(CDM)
+
+
+def know_q(L):
+    q, r, w, e = P['know'].one()
+    return MC(q, r, w.split(';'), e)
+
+
+def food_q(L):
+    f, pl = P['food'].one()
+    if R.random() < .6:
+        wr = R.sample(sorted({x[1] for x in FOODS} - {pl}), 3)
+        return MC('%s là đặc sản nổi tiếng của địa phương nào?' % f, pl, wr, '%s là đặc sản nổi tiếng của %s.' % (f, pl))
+    wr = R.sample([x[0] for x in FOODS if x[1] != pl], 3)
+    return MC('Đặc sản nào nổi tiếng của %s?' % pl, f, wr, '%s là đặc sản nổi tiếng của %s.' % (f, pl))
+
+
+def land_q(L):
+    n, pl = P['land'].one()
+    if R.random() < .6:
+        wr = R.sample(sorted({x[1] for x in LANDS} - {pl}), 3)
+        return MC('%s ở địa phương nào?' % n, pl, wr, '%s ở %s.' % (n, pl))
+    wr = R.sample([x[0] for x in LANDS if x[1] != pl], 3)
+    return MC('Danh lam thắng cảnh, di tích nào ở %s?' % pl, n, wr, '%s ở %s.' % (n, pl))
+
+
+def region_group(L):
+    per = 2 if L > 1 else 1
+    z = [x for g in range(3) for x in R.sample([y for y in REG if y[1] == g], per + (1 if L == 3 else 0))]
+    R.shuffle(z)
+    return dict(t='group', q='Xếp các địa phương sau vào đúng miền:', items=[x[0] for x in z], groups=B.REGION_NAMES,
+                a=[x[1] for x in z], ex='\n'.join('%s: %s.' % (g, ', '.join(x[0] for x in z if x[1] == i)) for i, g in enumerate(B.REGION_NAMES)))
+
+
+def env_group(L):
+    n = 3 if L > 1 else 2
+    z = [(x, 0) for x in R.sample(B.LIVE_LAND, n)] + [(x, 1) for x in R.sample(B.LIVE_WATER, n)]
+    R.shuffle(z)
+    return dict(t='group', q='Xếp các con vật sau theo nơi sống:', items=[x[0] for x in z], groups=['Sống trên cạn', 'Sống dưới nước'],
+                a=[x[1] for x in z], ex='Sống trên cạn: %s.\nSống dưới nước: %s.' % (', '.join(x[0] for x in z if x[1] == 0), ', '.join(x[0] for x in z if x[1] == 1)))
+
+
+def hero_q(L):
+    n, d = P['hero'].one()
+    if R.random() < .7:
+        wr = R.sample([x[0] for x in HER if x[0] != n], 3)
+        return MC('Ai là người %s?' % d, n, wr, '%s là người %s.' % (n, d))
+    wr = R.sample([x[1] for x in HER if x[0] != n], 3)
+    return MC('%s là người như thế nào trong lịch sử, truyền thuyết?' % n, d, wr, '%s là người %s.' % (n, d))
+
+
+def hero_match(L):
+    hs = P['hero'].take(3)
+    right = shuffled([h[1] for h in hs])
+    return dict(t='match', q='Nối tên anh hùng với việc làm, chiến công tương ứng:', L=[h[0] for h in hs], R=right,
+                a=[right.index(h[1]) for h in hs], ex='\n'.join('%s: %s.' % h for h in hs))
+
+
+def cd_place(L):
+    t, pl = P['cdp'].one()
+    wr = R.sample(sorted({x[1] for x in CDP} - {pl}), 3)
+    return MC('Câu ca dao sau nói về địa phương nào?\n%s' % t.replace(' / ', '\n'), pl, wr, 'Câu ca dao nói về %s.' % pl)
+
+
+def cd_mean(L):
+    g, t, m = P['cdm'].one()
+    wr = R.sample([x[2] for x in CDM if x[0] != g], 3)
+    return MC('Câu ca dao sau khuyên (hoặc ca ngợi) điều gì?\n%s' % t.replace(' / ', '\n'), m, wr, 'Câu ca dao %s.' % m)
+
 # ===================================================================== đề
 G = {k: v for k, v in globals().items() if callable(v) and k.split('_')[0] in
-     ('s', 'c', 'wc', 'count', 'typed', 'punct', 'ant', 'syn', 'idiom', 'riddle', 'scene', 'reading')}
+     ('s', 'c', 'wc', 'count', 'typed', 'punct', 'ant', 'syn', 'idiom', 'riddle', 'scene', 'reading', 'know', 'food', 'land', 'region', 'env', 'hero', 'cd')}
 
 BLUE = {
     'huong': ('c_emoji c_pick wc_mc riddle ant_mc c_sent_select s_letters s_words typed_kind idiom_fill '
-              'c_find_wrong scene s_alpha count_q c_names reading c_fill typed_match s_verse punct '
-              'wc_group c_triple syn_mc idiom_meaning s_listen c_multi typed_q s_para reading c_defs').split(),
+              'c_find_wrong know_q s_alpha count_q c_names reading c_fill typed_match s_verse punct '
+              'wc_group c_triple hero_q idiom_meaning s_listen c_multi food_q s_para cd_place c_defs').split(),
     'chinhta': ('c_pick c_pick c_pick c_pick c_pick_wrong c_pick_wrong c_sent_select c_sent_select c_sent_select c_sent_select '
                 'c_find_wrong c_find_wrong c_find_wrong c_fill c_fill c_fill c_fill c_triple c_triple c_emoji '
                 'c_emoji c_emoji_multi c_multi c_multi c_group c_group c_names c_place c_defs c_defs').split(),
@@ -720,6 +803,9 @@ BLUE = {
     'tuvacau': ('wc_mc wc_mc wc_mc wc_multi wc_multi wc_group wc_group count_q count_q count_pick '
                 'typed_kind typed_kind typed_q typed_q typed_match typed_match typed_para typed_para punct punct '
                 'ant_mc ant_mc syn_mc ant_match idiom_fill idiom_fill idiom_meaning riddle scene reading').split(),
+    'vanhoa': ('know_q know_q know_q know_q know_q know_q know_q know_q env_group food_q food_q food_q '
+               'land_q land_q land_q region_group region_group hero_q hero_q hero_q hero_match cd_place cd_place '
+               'cd_mean cd_mean idiom_fill idiom_fill idiom_meaning idiom_meaning s_verse').split(),
 }
 TOPICS = [
     dict(id='huong', name='Thi Hương', sub='Kì thi chính · Bài tổng hợp', icon='🏯', main=True,
@@ -730,7 +816,10 @@ TOPICS = [
          desc='Sắp xếp tiếng thành câu, chữ cái thành từ, dòng thơ, đoạn văn, câu chuyện, thứ tự bảng chữ cái…'),
     dict(id='tuvacau', name='Từ và câu', sub='Luyện đề', icon='📘',
          desc='Từ chỉ sự vật, hoạt động, đặc điểm; câu giới thiệu / nêu hoạt động / nêu đặc điểm; dấu câu; thành ngữ…'),
+    dict(id='vanhoa', name='Tự nhiên – Xã hội & Văn hóa', sub='Luyện đề', icon='🌏',
+         desc='Thành ngữ, tục ngữ, ca dao; địa danh, đặc sản vùng miền; anh hùng dân tộc; ngày lễ; tự nhiên – xã hội.'),
 ]
+NEX = 30
 LEVEL = {3: 'Khó', 2: 'Trung bình', 1: 'Dễ'}
 
 
@@ -749,18 +838,29 @@ def validate(q):
         assert any(not isinstance(p, str) for p in q['parts']), q
 
 
+def qkey(q):
+    body = q.get('items') or q.get('opts') or q.get('L') or q.get('parts')
+    return q['q'] + json.dumps(sorted(json.dumps(x, ensure_ascii=False) for x in body), ensure_ascii=False)
+
+
 def main():
     exams, out_topics = {}, []
     for tp in TOPICS:
         ids = []
-        for n in range(1, 11):
-            L = 3 if n <= 3 else 2 if n <= 7 else 1
+        for n in range(1, NEX + 1):
+            L = 3 if n <= 10 else 2 if n <= 20 else 1
             names = list(BLUE[tp['id']])
             if tp['id'] != 'huong':
                 R.shuffle(names)
             qs = []
+            seen = set()
             for nm in names:
-                q = G[nm](L)
+                for _ in range(30):
+                    q = G[nm](L)
+                    key = qkey(q)
+                    if key not in seen:
+                        break
+                seen.add(key)
                 q['k'] = nm
                 validate(q)
                 qs.append(q)
