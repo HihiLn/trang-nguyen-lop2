@@ -975,7 +975,7 @@ TOPICS = [
     dict(id='vanhoa', name='Tự nhiên – Xã hội & Văn hóa', sub='Luyện đề', icon='🌏',
          desc='Thành ngữ, tục ngữ, ca dao; địa danh, đặc sản vùng miền; anh hùng dân tộc; ngày lễ; tự nhiên – xã hội.'),
 ]
-NEX = 30
+NEX = 10
 LEVEL = {3: 'Khó', 2: 'Trung bình', 1: 'Dễ'}
 
 
@@ -1004,7 +1004,7 @@ def main():
     for tp in TOPICS:
         ids = []
         for n in range(1, NEX + 1):
-            L = 3 if n <= 15 else 2 if n <= 25 else 1
+            L = 3 if n <= 5 else 2 if n <= 8 else 1
             names = list(BLUE[tp['id']])
             if tp['id'] != 'huong':
                 R.shuffle(names)
