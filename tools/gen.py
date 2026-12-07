@@ -848,7 +848,7 @@ def main():
     for tp in TOPICS:
         ids = []
         for n in range(1, NEX + 1):
-            L = 3 if n <= 10 else 2 if n <= 20 else 1
+            L = 3 if n <= 15 else 2 if n <= 25 else 1
             names = list(BLUE[tp['id']])
             if tp['id'] != 'huong':
                 R.shuffle(names)
