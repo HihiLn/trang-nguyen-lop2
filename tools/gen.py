@@ -507,7 +507,8 @@ def wc_multi(L):
     k = R.choice('shd')
     n = R.choice([2, 3])
     rights = P['w'][k].take(n)
-    wr = [P['w'][o].one() for o in R.sample([x for x in 'shd' if x != k] * 3, 6 - n)]
+    ks = R.sample([x for x in 'shd' if x != k] * 3, 6 - n)
+    wr = [w for o in 'shd' if o != k for w in P['w'][o].take(ks.count(o))]
     return MULTI('Chọn TẤT CẢ các %s:' % B.WORD_LABEL[k].lower(), rights, wr,
                  '%s: %s.' % (B.WORD_LABEL[k], ', '.join(rights)))
 
@@ -786,17 +787,172 @@ def cd_mean(L):
     wr = R.sample([x[2] for x in CDM if x[0] != g], 3)
     return MC('Câu ca dao sau khuyên (hoặc ca ngợi) điều gì?\n%s' % t.replace(' / ', '\n'), m, wr, 'Câu ca dao %s.' % m)
 
+
+# ===================================================================== ÂM ĐẦU
+AD_GRP = [['ch', 'tr'], ['s', 'x'], ['d', 'gi', 'r'], ['l', 'n'], ['c', 'k'], ['g', 'gh'], ['ng', 'ngh']]
+AD_OF = {i: g for g in AD_GRP for i in g}
+AD_RULE = {'c': 'Viết k trước các âm i, e, ê; viết c trước các âm còn lại.',
+           'g': 'Viết gh trước các âm i, e, ê; viết g trước các âm còn lại.',
+           'ng': 'Viết ngh trước các âm i, e, ê; viết ng trước các âm còn lại.'}
+ADM = re.compile(r'\{([^}]+)\}')
+
+
+def ad_parse(w):
+    toks = ADM.split(w)
+    marks = [toks[k] for k in range(1, len(toks), 2)]
+    return dict(raw=w, toks=toks, marks=marks, g=AD_OF[marks[0].lower()][0],
+                full=ADM.sub(lambda m: m.group(1), w))
+
+
+ADW = [ad_parse(w) for w in B.AD_WORDS]
+for d in ADW:
+    d['same'] = len({m.lower() for m in d['marks']}) == 1 and all(AD_OF[m.lower()][0] == d['g'] for m in d['marks'])
+P['ad'] = Pool(ADW, lambda d: 3 if len(d['marks']) >= 2 or d['g'] == 'd' else 1 if d['g'] in ('c', 'g', 'ng') else 2)
+P['adsent'] = Pool(B.AD_SENT, lambda s: 3 if s.count('{') >= 4 else 2 if s.count('{') == 3 else 1)
+
+
+def case_as(x, ref):
+    return x[0].upper() + x[1:] if ref[:1].isupper() else x
+
+
+def ad_alts(m):
+    return [case_as(x, m) for x in AD_OF[m.lower()]]
+
+
+def ad_build(d, inits):
+    t = list(d['toks'])
+    for k, v in zip(range(1, len(t), 2), inits):
+        t[k] = v
+    return ''.join(t)
+
+
+def ad_blank(d):
+    return ''.join('…' if k % 2 else x for k, x in enumerate(d['toks']))
+
+
+def ad_names(marks):
+    gs = []
+    for m in marks:
+        g = AD_OF[m.lower()]
+        if g not in gs:
+            gs.append(g)
+    return ' và '.join('/'.join(g) for g in gs)
+
+
+def ad_hint(d):
+    tip = ' '.join(dict.fromkeys(AD_RULE[AD_OF[m.lower()][0]] for m in d['marks'] if AD_OF[m.lower()][0] in AD_RULE))
+    return 'Viết đúng: %s. %s' % (q_quote(d['full']), tip or 'Chú ý phân biệt âm đầu %s.' % ad_names(d['marks']))
+
+
+def ad_combos(d):
+    import itertools
+    return [list(c) for c in itertools.product(*[ad_alts(m) for m in d['marks']])]
+
+
+def ad_wrongword(d):
+    c = [x for x in ad_combos(d) if x != d['marks']]
+    return ad_build(d, R.choice(c))
+
+
+def ad_choose(L):
+    d = P['ad'].one(L)
+    combos = [c for c in ad_combos(d) if c != d['marks']]
+    R.shuffle(combos)
+    combos = combos[:3]
+    opt = lambda c: ' – '.join(c)
+    hint = ad_hint(d)
+    return MC('Chọn âm đầu thích hợp điền vào chỗ trống:\n%s' % ad_blank(d), opt(d['marks']),
+              [opt(c) for c in combos], hint)
+
+
+def ad_pick(L):
+    d = P['ad'].one(L, (lambda x: len(x['marks']) >= 2) if L == 3 else None)
+    if L == 3:
+        wr = [ad_build(d, c) for c in ad_combos(d) if c != d['marks']]
+        R.shuffle(wr)
+        wr = wr[:3]
+    else:
+        oth = P['ad'].take(3, filt=lambda x: x['full'] != d['full'] and (x['g'] == d['g'] or L == 1))
+        wr = [ad_wrongword(o) for o in oth]
+    return MC('Từ nào dưới đây viết đúng chính tả?', d['full'], wr, ad_hint(d))
+
+
+def ad_wrong(L):
+    d = P['ad'].one(L)
+    bad = ad_wrongword(d)
+    oth = P['ad'].take(3, filt=lambda x: x['full'] != d['full'] and (x['g'] == d['g'] or L == 1))
+    return MC('Từ nào dưới đây viết SAI chính tả?', bad, [o['full'] for o in oth],
+              '%s viết sai, sửa lại là %s. %s' % (q_quote(bad), q_quote(d['full']), ad_hint(d).split('. ', 1)[1]))
+
+
+def ad_multi(L):
+    g = R.choice(['ch', 's', 'd', 'l']) if L > 1 else None
+    ws = P['ad'].take(6, L, filt=lambda x: x['g'] == g if g else True)
+    k = R.choice([2, 3, 4])
+    rights = [w['full'] for w in ws[:k]]
+    bads = [(ad_wrongword(w), w['full']) for w in ws[k:]]
+    return MULTI('Chọn TẤT CẢ các từ viết đúng chính tả:', rights, [b[0] for b in bads],
+                 'Các từ viết đúng: %s.\nCác từ viết sai: %s.' % (', '.join(rights),
+                 ', '.join('%s (sửa: %s)' % b for b in bads)))
+
+
+def ad_group(L):
+    g = R.choice(['ch', 's', 'd', 'l', 'c', 'g', 'ng'] if L < 3 else ['ch', 's', 'd', 'l'])
+    labels = AD_OF[g]
+    n = 6 if L > 1 else 4
+    ws = P['ad'].take(n, L, filt=lambda x: x['same'] and x['g'] == g)
+    for _ in range(20):
+        if len({w['marks'][0].lower() for w in ws}) >= min(2, len(labels)):
+            break
+        ws = P['ad'].take(n, L, filt=lambda x: x['same'] and x['g'] == g)
+    return dict(t='group', q='Điền âm đầu vào chỗ trống rồi xếp các từ vào nhóm thích hợp:',
+                items=[ad_blank(w) for w in ws], groups=['Điền ' + x for x in labels],
+                a=[labels.index(w['marks'][0].lower()) for w in ws],
+                ex='\n'.join('Điền %s: %s.' % (x, ', '.join(w['full'] for w in ws if w['marks'][0].lower() == x) or '(không có)')
+                             for x in labels))
+
+
+def ad_fill(L):
+    d = P['ad'].one(L, lambda x: x['g'] != 'ng')
+    parts = []
+    for k, x in enumerate(d['toks']):
+        parts.append([x] if k % 2 else x)
+    gs = ' và '.join(', '.join(g[:-1]) + ' hoặc ' + g[-1] for g in dict.fromkeys(tuple(AD_OF[m.lower()]) for m in d['marks']))
+    return dict(t='fill', q='Điền %s vào chỗ trống:' % gs, parts=[p for p in parts if p != ''], ex=ad_hint(d))
+
+
+def ad_sent(L):
+    s = P['adsent'].one(L)
+    toks = ADM.split(s)
+    marks = [toks[k] for k in range(1, len(toks), 2)]
+    full = ADM.sub(lambda m: m.group(1), s)
+    typed = L == 3
+    parts = []
+    for k, x in enumerate(toks):
+        if k % 2 == 0:
+            parts.append(x)
+        elif typed:
+            parts.append([x])
+        else:
+            o = ad_alts(x)
+            R.shuffle(o)
+            parts.append(dict(o=o, a=[o.index(x)]))
+    tip = ' '.join(dict.fromkeys(AD_RULE[AD_OF[m.lower()][0]] for m in marks if AD_OF[m.lower()][0] in AD_RULE))
+    q = ('Điền âm đầu %s vào chỗ trống để hoàn thành câu:' if typed else 'Chọn âm đầu %s thích hợp cho mỗi chỗ trống:') % ad_names(marks)
+    return dict(t='fill' if typed else 'select', q=q, parts=[p for p in parts if p != ''],
+                ex=('Câu đúng: %s. ' % q_quote(full.rstrip('.')) + tip).strip())
+
 # ===================================================================== đề
 G = {k: v for k, v in globals().items() if callable(v) and k.split('_')[0] in
-     ('s', 'c', 'wc', 'count', 'typed', 'punct', 'ant', 'syn', 'idiom', 'riddle', 'scene', 'reading', 'know', 'food', 'land', 'region', 'env', 'hero', 'cd')}
+     ('s', 'c', 'wc', 'count', 'typed', 'punct', 'ant', 'syn', 'idiom', 'riddle', 'scene', 'reading', 'know', 'food', 'land', 'region', 'env', 'hero', 'cd', 'ad')}
 
 BLUE = {
     'huong': ('c_emoji c_pick wc_mc riddle ant_mc c_sent_select s_letters s_words typed_kind idiom_fill '
               'c_find_wrong know_q s_alpha count_q c_names reading c_fill typed_match s_verse punct '
-              'wc_group c_triple hero_q idiom_meaning s_listen c_multi food_q s_para cd_place c_defs').split(),
-    'chinhta': ('c_pick c_pick c_pick c_pick c_pick_wrong c_pick_wrong c_sent_select c_sent_select c_sent_select c_sent_select '
-                'c_find_wrong c_find_wrong c_find_wrong c_fill c_fill c_fill c_fill c_triple c_triple c_emoji '
-                'c_emoji c_emoji_multi c_multi c_multi c_group c_group c_names c_place c_defs c_defs').split(),
+              'wc_group c_triple hero_q idiom_meaning s_listen ad_sent food_q s_para cd_place c_defs').split(),
+    'chinhta': ('ad_pick ad_pick ad_choose ad_choose ad_choose ad_wrong ad_group ad_group ad_sent ad_sent '
+                'ad_sent ad_fill ad_fill ad_multi ad_multi c_pick c_pick_wrong c_sent_select c_sent_select c_find_wrong '
+                'c_find_wrong c_fill c_triple c_emoji c_emoji_multi c_group c_names c_place c_defs c_defs').split(),
     'sapxep': ('s_words s_words s_words s_words s_words s_words s_words s_letters s_letters s_letters '
                's_letters s_letters s_verse s_verse s_verse s_para s_para s_para s_story s_story '
                's_alpha s_alpha s_alpha s_idiom s_idiom s_idiom s_listen s_listen s_typed s_typed').split(),

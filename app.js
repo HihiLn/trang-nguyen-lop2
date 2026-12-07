@@ -2,7 +2,7 @@
 /* Luyện thi Trạng Nguyên Tiếng Việt lớp 2 – làm bài, chấm điểm, xem lời giải kiểu Azota */
 const TOP = window.TOPICS, EX = window.EXAMS;
 const app = document.getElementById('app');
-const LS = 'tn4:';
+const LS = 'tn5:';
 const load = k => { try { return JSON.parse(localStorage.getItem(LS + k)); } catch (e) { return null; } };
 const save = (k, v) => localStorage.setItem(LS + k, JSON.stringify(v));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -246,17 +246,18 @@ const W = {
   _parts(q, a, rev) {
     a = a || [];
     let b = 0;
-    return '<div class="sent">' + q.parts.map(p => {
+    return '<div class="sent">' + q.parts.map((p, pi) => {
       if (typeof p === 'string') return fmt(p);
       const k = b++, v = a[k];
+      const nx = q.parts[pi + 1], g = typeof nx === 'string' && /^[^\s.,!?:;…]/.test(nx) ? ' glue' : '';
       if (rev) {
         const ok = blankOk(q, p, v);
         const txt = v == null || v === '' ? '…' : q.t === 'fill' ? v : p.o[v];
         const right = q.t === 'fill' ? p[0] : p.o[p.a[0]];
-        return `<span class="bl ${ok ? 'ok' : 'bad'}">${esc(txt)}</span>${ok ? '' : `<span class="fix">${esc(right)}</span>`}`;
+        return `<span class="bl${g} ${ok ? 'ok' : 'bad'}">${esc(txt)}</span>${ok ? '' : `<span class="fix">${esc(right)}</span>`}`;
       }
-      if (q.t === 'fill') return `<input class="inp" data-b="${k}" value="${esc(v || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" size="${Math.max(3, (p[0] || '').length + 2)}">`;
-      return `<select class="sel" data-b="${k}"><option value="">…</option>${p.o.map((o, j) => `<option value="${j}" ${String(v) === String(j) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+      if (q.t === 'fill') return `<input class="inp${g}" data-b="${k}" value="${esc(v || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" size="${Math.max(4, (p[0] || '').length + 2)}">`;
+      return `<select class="sel${g}" data-b="${k}"><option value="">…</option>${p.o.map((o, j) => `<option value="${j}" ${String(v) === String(j) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
     }).join('') + '</div>';
   },
   match(q, a, rev) {

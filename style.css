@@ -283,3 +283,7 @@ button.chip:hover{transform:translateY(-2px)}
 .s{border-radius:999px}
 .rnav{border:3px solid #fff;border-radius:20px;box-shadow:0 5px 0 #f5d9e3}
 @media (max-width:820px){.deco{display:none}.d1{display:block;font-size:30px;right:14px;top:8px}.hero h1{font-size:23px}.hello{font-size:15px}.tcard.main h2{font-size:24px}}
+
+/* ô trống dính liền phần còn lại của tiếng (âm đầu) */
+.inp.glue,.sel.glue,.bl.glue{margin-right:0}
+.inp.glue{text-align:right;padding-right:2px}

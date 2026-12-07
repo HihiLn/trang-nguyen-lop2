@@ -1075,3 +1075,52 @@ Thức ăn chính của trâu, bò là gì?|Cỏ|Thịt;Cá;Sâu bọ|Trâu, bò
 Bộ phận nào giúp cá bơi được dưới nước?|Vây và đuôi|Chân;Cánh;Mỏ|Cá dùng vây và đuôi để bơi.
 Loài chim nào thường bay về báo hiệu mùa xuân?|Chim én|Chim cú mèo;Chim cánh cụt;Chim đà điểu|Chim én bay về báo hiệu mùa xuân đến.
 Con vật nào được nuôi trong gia đình?|Con mèo|Con hổ;Con sư tử;Con báo|Mèo là vật nuôi; hổ, sư tử, báo là động vật hoang dã.""".split("\n")
+
+# ---------------------------------------------------------------- ÂM ĐẦU
+# {x} đánh dấu âm đầu cần điền; mỗi dòng một từ/cụm từ (viết đúng)
+AD_WORDS = """{tr}ong {tr}ẻo|{ch}ăm {ch}ỉ|{tr}ăng {tr}òn|{ch}ói {ch}ang|{tr}ò {ch}uyện|{ch}ia sẻ|{tr}ái cây|{ch}ợ quê|{tr}ường học|{ch}ú {ch}ó|{tr}ống {tr}ường|{ch}iếc lá|{tr}ật tự|{ch}im sẻ|cây {tr}e|{ch}ăn {tr}âu|{tr}ung thực|{ch}e {ch}ở|{tr}ồng cây|{ch}ạy nhảy|{tr}ò {ch}ơi|quả {ch}anh|{tr}anh vẽ|{ch}ân thành|{tr}ìu mến|{ch}ậm {ch}ạp|{tr}ẻ em|{ch}ào hỏi|{tr}òn xoe|cái {ch}ổi|{tr}ứng gà|{ch}ùm nho
+{s}ạch {s}ẽ|{x}anh {x}ao|{x}inh {x}ắn|{s}áng {s}ủa|{s}ông {s}uối|{x}e đạp|{s}ân trường|{x}ôn {x}ao|ngôi {s}ao|{s}ách vở|{x}óm làng|{s}ung {s}ướng|{x}a {x}ôi|{s}iêng năng|{x}ếp hàng|{s}ữa tươi|{x}ào rau|hoa {s}en|màu {s}ắc|{x}ây nhà|{s}ương mù|{x}ấu hổ|{s}ẵn {s}àng|mùa {x}uân|{s}óng biển|{x}ôi gấc|{s}ấm {s}ét|{x}ích đu|{s}ợi chỉ|cây {x}oài|chim {s}áo|{x}em phim|{s}ửa {s}oạn
+{r}ộn {r}àng|{gi}ản {d}ị|{d}ịu {d}àng|{r}ực {r}ỡ|{gi}a đình|{d}ạy {d}ỗ|{gi}ọt mưa|{r}eo hò|{d}a {d}ẻ|rau {r}ăm|{gi}ó {r}ét|{d}ũng cảm|tờ {gi}ấy|khu {r}ừng|{d}òng sông|{gi}àu có|{r}ửa tay|{d}ễ thương|{gi}ỏi {gi}ang|cái {r}ổ|{d}ưa hấu|{gi}ường ngủ|{r}ơm {r}ạ|{d}ọn {d}ẹp|{gi}ặt quần áo|{r}ạng {r}ỡ|{d}ặn {d}ò|{gi}úp đỡ|con {r}ùa|con {d}ế|{gi}ày {d}ép|{r}ộng {r}ãi|{d}uyên {d}áng|{gi}ờ học|{r}ắn {r}ỏi
+{n}ắng {n}óng|{l}o {l}ắng|{n}ông dân|{l}ấp {l}ánh|{l}ung {l}inh|{n}ồi {n}iêu|{l}á cây|{n}ước {n}on|{l}ũ {l}ụt|{n}ết {n}a|{l}ặng {l}ẽ|{n}òng {n}ọc|{l}ong {l}anh|{n}o {n}ê|{l}ười biếng|{n}ặng {n}ề|{l}eo {n}úi|{n}ăm {n}ay|{l}àng quê|{n}àng tiên|{l}ớp học|{n}ụ cười|{l}ên {n}ương|{l}ễ phép|{n}on {n}ớt|{l}uyện tập|{n}ấu cơm|{l}ạnh {l}ẽo|{n}ằm ngủ|con {l}ợn|{n}ón {l}á|{l}ưỡi {l}iềm|{n}áo nhiệt
+{c}on {k}iến|{c}ây {c}ầu|{k}ẹo dẻo|cái {k}éo|{k}ể chuyện|con {c}á|{k}ính mắt|{c}ỏ {c}ây|{k}ì lạ|{c}ái {k}im|{c}ặp sách|{k}ẻ vở|thước {k}ẻ|{c}on {c}ua|{k}iên nhẫn
+{gh}ế {g}ỗ|con {g}à|{gh}i nhớ|{g}ồ {gh}ề|{gh}ép hình|{g}ấu bông|{g}ọn {g}àng|bàn {gh}ế|{gh}en tị|{g}ặp {g}ỡ|{gh}é thăm|{g}ối ôm|con {gh}ẹ
+{ngh}ỉ {ng}ơi|{ng}ôi nhà|{ngh}e {ng}óng|{ng}õ nhỏ|{ngh}ề {ngh}iệp|{ng}ọt {ng}ào|suy {ngh}ĩ|con {ng}ựa|{ngh}iêng {ng}ả|{ng}ạc nhiên|{ngh}é con|{ng}ăn nắp|củ {ngh}ệ|{ng}oan {ng}oãn""".replace("\n", "|").split("|")
+
+AD_SENT = """Đêm {Tr}ung thu, {tr}ăng {tr}òn sáng vằng vặc.
+Mẹ {ch}ở em đến {tr}ường bằng xe đạp.
+Giờ ra chơi, các bạn {ch}ơi {tr}ò kéo co rất vui.
+Bà {tr}ồng một luống rau cải {tr}ong vườn.
+Em {ch}ăm {ch}ỉ luyện viết {ch}ữ đẹp.
+Tiếng {tr}ống {tr}ường vang lên, chúng em xếp hàng vào lớp.
+Chú {ch}im sẻ đậu {tr}ên cành {tr}e.
+Bầu {tr}ời {tr}ong xanh, ông mặt {tr}ời {ch}iếu sáng {ch}ói {ch}ang.
+Mùa {x}uân, cây cối đâm chồi {x}anh mơn mởn.
+Em gấp {s}ách vở {x}ếp gọn gàng vào cặp.
+Buổi {s}áng, {s}ương mù phủ trắng cả {x}óm làng.
+Bố {s}ửa chiếc {x}e đạp cho em.
+Hoa {s}en trong đầm tỏa hương thơm ngát.
+{S}ân trường {s}ạch {s}ẽ, hàng cây {x}anh mát.
+Mẹ nấu {x}ôi và rót {s}ữa cho em.
+Bạn Lan rất {x}inh {x}ắn và {s}iêng năng.
+Cơn {gi}ó thổi làm hàng {r}ào {r}ung {r}inh.
+Cô giáo {d}ạy em biết {gi}úp đỡ bạn bè.
+Mẹ {d}ặn em {r}ửa tay trước khi ăn.
+Những {gi}ọt mưa {r}ơi tí tách trên mái nhà.
+{Gi}a đình em cùng nhau {d}ọn {d}ẹp nhà cửa đón Tết.
+Chú {d}ế mèn có đôi càng {r}ất khỏe.
+Bà em sống {gi}ản {d}ị và rất {d}ịu {d}àng.
+Khu {r}ừng {r}ộn {r}àng tiếng chim hót.
+Trời {n}ắng {n}óng, em đội {n}ón khi ra đường.
+Mặt hồ {l}ấp {l}ánh dưới ánh {n}ắng.
+Bà {n}ấu một {n}ồi canh cua thật ngon.
+Chúng em {l}eo {n}úi cùng thầy cô.
+Mẹ {l}o {l}ắng khi em bị ốm.
+Bạn Nam {l}uôn {l}ễ phép với người {l}ớn.
+Đàn {n}òng {n}ọc bơi {l}ội dưới ao.
+{L}àng quê em {n}ằm bên dòng sông.
+Con {k}iến bò trên {c}ành cây.
+Em ngồi {ngh}e bà {k}ể chuyện cổ tích.
+Bố đóng một chiếc {gh}ế {g}ỗ thật đẹp.
+{Ngh}ỉ hè, em về quê thăm ông bà.
+Chú {g}à trống {g}áy vang buổi sáng.
+Thước {k}ẻ, {c}ặp sách được em xếp {g}ọn {g}àng.""".split("\n")
